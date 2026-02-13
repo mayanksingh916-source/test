@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hi Andrea 💖</title>
+  <meta name="theme-color" content="#ff5aa8" />
+  <style>
+    :root{
+      --bgA:#fff3f9;
+      --bgB:#f2fbff;
+      --ink:#2b2038;
+      --pink:#ff4fa3;
+      --pink2:#ff84c8;
+      --mint:#39e0c2;
+      --lav:#9f8cff;
+      --card:#ffffffcc;
+      --shadow: 0 18px 55px rgba(35, 15, 60, .16);
+      --radius: 28px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 700px at 10% 18%, var(--bgB), transparent 58%),
+        radial-gradient(900px 600px at 86% 28%, var(--bgA), transparent 62%),
+        radial-gradient(700px 520px at 55% 92%, rgba(159,140,255,.16), transparent 58%),
+        linear-gradient(135deg, #fff7fb, #f3fbff);
+      overflow:hidden;
+    }
+
+    /* floating hearts & sparkles background */
+    .bg-layer{
+      position:absolute; inset:0;
+      pointer-events:none;
+    }
+
+    .heart{
+      position:absolute;
+      width:22px; height:22px;
+      transform: rotate(45deg);
+      opacity:.22;
+      animation: drift linear infinite;
+      filter: drop-shadow(0 10px 14px rgba(255,79,163,.12));
+    }
+    .heart::before, .heart::after{
+      content:"";
+      position:absolute;
+      width:22px; height:22px;
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      border-radius:50%;
+    }
+    .heart::before{ left:-11px; top:0; }
+    .heart::after{ left:0; top:-11px; }
+    .heart{ background: linear-gradient(135deg, var(--pink), var(--pink2)); border-radius:6px; }
+    @keyframes drift{
+      from{ transform: translateY(110vh) rotate(45deg) scale(var(--s)); }
+      to{ transform: translateY(-25vh) rotate(45deg) scale(var(--s)); }
+    }
+
+    .sparkle{
+      position:absolute;
+      width:10px;height:10px;
+      border-radius:2px;
+      background: conic-gradient(from 0deg, var(--pink), var(--mint), var(--lav), var(--pink2), var(--pink));
+      opacity:.12;
+      transform: rotate(12deg);
+      animation: twinkle ease-in-out infinite;
+      filter: blur(.1px);
+    }
+    @keyframes twinkle{
+      0%,100%{ transform: translateY(0) rotate(12deg) scale(0.9); opacity:.06; }
+      50%{ transform: translateY(-6px) rotate(28deg) scale(1.25); opacity:.18; }
+    }
+
+    /* main layout */
+    .wrap{
+      position:relative;
+      height:100%;
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+    .card{
+      width:min(560px, 92vw);
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.68);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(11px);
+      padding:28px 22px 22px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+      transform: translateY(0);
+      animation: floatCard 4.6s ease-in-out infinite;
+    }
+    @keyframes floatCard{
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-6px); }
+    }
+    .card::after{
+      content:"";
+      position:absolute; inset:-90px;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255,79,163,.18), transparent 45%),
+        radial-gradient(circle at 84% 26%, rgba(55,224,194,.14), transparent 50%),
+        radial-gradient(circle at 50% 92%, rgba(159,140,255,.14), transparent 55%);
+      transform: rotate(8deg);
+      pointer-events:none;
+    }
+
+    .corner{
+      position:absolute;
+      right:14px; top:14px;
+      font-size:18px;
+      opacity:.75;
+      animation: pulse 1.7s ease-in-out infinite;
+      z-index:2;
+      user-select:none;
+    }
+    @keyframes pulse{
+      0%,100%{ transform: scale(1); }
+      50%{ transform: scale(1.12); }
+    }
+
+    .badge{
+      position:relative;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 14px;
+      border-radius:999px;
+      background:#ffffffda;
+      border:1px solid rgba(255,255,255,.82);
+      box-shadow: 0 10px 30px rgba(0,0,0,.06);
+      margin-bottom:14px;
+      z-index:1;
+    }
+    .badge .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: conic-gradient(from 0deg, var(--pink), var(--mint), var(--lav), var(--pink2), var(--pink));
+      animation: spin 1.7s linear infinite;
+    }
+    @keyframes spin{ to{ transform: rotate(360deg);} }
+
+    h1{
+      position:relative;
+      margin:10px 0 6px;
+      font-size: 28px;
+      letter-spacing:-.02em;
+      z-index:1;
+    }
+    .sub{
+      position:relative;
+      margin:0 0 18px;
+      font-size:14px;
+      opacity:.75;
+      z-index:1;
+    }
+
+    .stage{
+      position:relative;
+      margin: 10px auto 12px;
+      min-height: 110px;
+      display:grid;
+      place-items:center;
+      z-index:1;
+    }
+
+    .bubble{
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 16px 16px;
+      border-radius: 18px;
+      background: #fff;
+      border:1px solid rgba(0,0,0,.06);
+      box-shadow: 0 14px 40px rgba(20, 10, 30, .09);
+      max-width: 96%;
+    }
+    .bubble::before{
+      content:"";
+      position:absolute;
+      bottom:-10px; left: 50%;
+      width:18px;height:18px;
+      background:#fff;
+      border-left:1px solid rgba(0,0,0,.06);
+      border-bottom:1px solid rgba(0,0,0,.06);
+      transform: translateX(-50%) rotate(45deg);
+      border-bottom-left-radius: 5px;
+    }
+
+    .line{
+      font-size: 18px;
+      font-weight: 750;
+      letter-spacing:-.01em;
+      opacity:0;
+      transform: translateY(8px) scale(.99);
+      transition: opacity .45s ease, transform .45s ease;
+      padding: 2px 6px;
+      white-space: pre-wrap;
+    }
+    .line.show{
+      opacity:1;
+      transform: translateY(0) scale(1);
+    }
+
+    .controls{
+      position:relative;
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top: 12px;
+      z-index:1;
+    }
+    button{
+      appearance:none;
+      border:0;
+      cursor:pointer;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      transition: transform .12s ease, filter .2s ease;
+      box-shadow: 0 12px 30px rgba(0,0,0,.10);
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:active{ transform: scale(.98); }
+    button:disabled{ opacity:.55; cursor:not-allowed; }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      color:white;
+    }
+    .btn-secondary{
+      background: #ffffff;
+      border:1px solid rgba(0,0,0,.08);
+      color: var(--ink);
+    }
+
+    .tiny{
+      font-size:12px;
+      opacity:.7;
+      margin-top:10px;
+      position:relative;
+      z-index:1;
+    }
+
+    /* confetti */
+    canvas#confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+    }
+
+    /* wobble */
+    .wobble{
+      animation: wobble .55s ease;
+    }
+    @keyframes wobble{
+      0%{ transform: translateX(0) rotate(0deg);}
+      25%{ transform: translateX(-6px) rotate(-1.4deg);}
+      50%{ transform: translateX(6px) rotate(1.4deg);}
+      75%{ transform: translateX(-3px) rotate(-.8deg);}
+      100%{ transform: translateX(0) rotate(0deg);}
+    }
+
+    /* toast */
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: #ffffffdd;
+      border:1px solid rgba(0,0,0,.06);
+      box-shadow: 0 14px 40px rgba(0,0,0,.10);
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .toast.show{
+      opacity:1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    /* little sticker at end */
+    .sticker{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255,79,163,.12), rgba(55,224,194,.10));
+      border:1px dashed rgba(255,79,163,.35);
+      margin-top: 8px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+    }
+
+    /* mobile friendly */
+    @media (max-width:420px){
+      h1{font-size: 24px;}
+      .line{font-size: 17px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" id="bg"></div>
+  <canvas id="confetti"></canvas>
+
+  <div class="wrap">
+    <div class="card" id="card">
+      <div class="corner" id="corner">💖</div>
+
+      <div class="badge">
+        <span class="dot"></span>
+        <span id="badgeText">a tiny message from Mayank</span>
+      </div>
+
+      <h1 id="title">Hi Andrea 🫶</h1>
+      <p class="sub" id="sub">Tap <b>Start ✨</b> (that also turns sound on).</p>
+
+      <div class="stage">
+        <div class="bubble" id="bubble">
+          <div class="line" id="line">…</div>
+        </div>
+      </div>
+
+      <div class="controls" id="controls">
+        <button class="btn-primary" id="startBtn">Start ✨</button>
+        <button class="btn-secondary" id="replayBtn" style="display:none;">Replay 🔁</button>
+      </div>
+
+      <div class="controls" id="answerRow" style="display:none;">
+        <button class="btn-primary" id="yesBtn">Yes 💘</button>
+        <button class="btn-secondary" id="noBtn">No 🙈</button>
+      </div>
+
+      <div class="tiny" id="tiny">Tip: sound needs a tap (phone rules). If it’s silent, tap Start again.</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Sparkles: on ✨</div>
+
+  <script>
+    // ============
+    // Background: hearts + sparkles
+    // ============
+    const bg = document.getElementById('bg');
+    const makeBackground = () => {
+      // hearts
+      const heartCount = 18;
+      for(let i=0;i<heartCount;i++){
+        const h = document.createElement('div');
+        h.className = 'heart';
+        const left = Math.random()*100;
+        const dur = 10 + Math.random()*11;
+        const delay = -Math.random()*dur;
+        const size = 0.55 + Math.random()*1.9;
+        h.style.left = left + 'vw';
+        h.style.animationDuration = dur + 's';
+        h.style.animationDelay = delay + 's';
+        h.style.setProperty('--s', size.toFixed(2));
+        h.style.opacity = (0.10 + Math.random()*0.22).toFixed(2);
+        bg.appendChild(h);
+      }
+
+      // sparkles
+      const sparkleCount = 14;
+      for(let i=0;i<sparkleCount;i++){
+        const s = document.createElement('div');
+        s.className = 'sparkle';
+        s.style.left = (Math.random()*100) + 'vw';
+        s.style.top = (Math.random()*100) + 'vh';
+        s.style.animationDuration = (1.3 + Math.random()*2.1).toFixed(2) + 's';
+        s.style.animationDelay = (-Math.random()*2.5).toFixed(2) + 's';
+        const sz = 8 + Math.random()*12;
+        s.style.width = sz + 'px';
+        s.style.height = sz + 'px';
+        bg.appendChild(s);
+      }
+    };
+    makeBackground();
+
+    // ============
+    // Sparkle tones (WebAudio)
+    // ============
+    let audioCtx = null;
+    let audioReady = false;
+
+    const ensureAudio = async () => {
+      if(!audioCtx){
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if(audioCtx.state !== 'running'){
+        await audioCtx.resume();
+      }
+      audioReady = true;
+      showToast("Sparkles: on ✨");
+    };
+
+    const tone = (freq, ms, type, gain) => {
+      if(!audioCtx) return;
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+
+      o.type = type;
+      o.frequency.value = freq;
+
+      const now = audioCtx.currentTime;
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(gain, now + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + ms/1000);
+
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      o.start(now);
+      o.stop(now + ms/1000 + 0.02);
+    };
+
+    const sparkle = () => {
+      if(!audioReady) return;
+      // a tiny “glitter chord” vibe
+      tone(740, 90, 'triangle', 0.05);
+      setTimeout(()=>tone(988, 75, 'sine', 0.045), 70);
+      setTimeout(()=>tone(1245, 90, 'triangle', 0.04), 140);
+    };
+
+    const happyJingle = () => {
+      if(!audioReady) return;
+      const notes = [784, 988, 1175, 1568]; // G5, B5-ish, D6-ish, G6
+      notes.forEach((n, i)=> setTimeout(()=>tone(n, 110, 'triangle', 0.06), i*120));
+      setTimeout(()=>tone(1319, 180, 'sine', 0.05), 520); // extra sparkle
+    };
+
+    const gentleNope = () => {
+      if(!audioReady) return;
+      tone(330, 120, 'sine', 0.05);
+      setTimeout(()=>tone(277, 140, 'triangle', 0.045), 130);
+    };
+
+    // ============
+    // UI elements
+    // ============
+    const lineEl = document.getElementById('line');
+    const startBtn = document.getElementById('startBtn');
+    const replayBtn = document.getElementById('replayBtn');
+    const answerRow = document.getElementById('answerRow');
+    const controls = document.getElementById('controls');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const card = document.getElementById('card');
+    const bubble = document.getElementById('bubble');
+    const toast = document.getElementById('toast');
+    const corner = document.getElementById('corner');
+
+    const showToast = (txt) => {
+      toast.textContent = txt;
+      toast.classList.add('show');
+      setTimeout(()=>toast.classList.remove('show'), 1300);
+    };
+
+    const showLine = (text) => {
+      lineEl.classList.remove('show');
+      setTimeout(()=>{
+        lineEl.textContent = text;
+        lineEl.classList.add('show');
+      }, 120);
+    };
+
+    const sleep = (ms) => new Promise(r=>setTimeout(r, ms));
+
+    // ============
+    // Confetti (cute hearts + sparkles)
+    // ============
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W, H;
+    const resize = () => {
+      W = canvas.width = window.innerWidth * devicePixelRatio;
+      H = canvas.height = window.innerHeight * devicePixelRatio;
+    };
+    window.addEventListener('resize', resize);
+    resize();
+
+    let particles = [];
+    const rand = (a,b)=> a + Math.random()*(b-a);
+
+    const launchConfetti = (count=120) => {
+      particles = [];
+      for(let i=0;i<count;i++){
+        const kind = Math.random() < 0.35 ? 'heart' : 'spark';
+        particles.push({
+          kind,
+          x: rand(0, W),
+          y: rand(-H*0.1, 0),
+          vx: rand(-0.7, 0.7) * devicePixelRatio,
+          vy: rand(1.2, 2.6) * devicePixelRatio,
+          r: rand(6, 12) * devicePixelRatio,
+          rot: rand(0, Math.PI*2),
+          vr: rand(-0.08, 0.08),
+          life: rand(130, 220),
+        });
+      }
+      tickConfetti();
+    };
+
+    let confettiRunning = false;
+    const tickConfetti = () => {
+      if(confettiRunning) return;
+      confettiRunning = true;
+
+      const step = () => {
+        ctx.clearRect(0,0,W,H);
+        particles.forEach(p=>{
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          p.vy += 0.012 * devicePixelRatio; // gravity
+          p.life -= 1;
+
+          // draw
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+
+          if(p.kind === 'spark'){
+            const g = ctx.createLinearGradient(-p.r, -p.r, p.r, p.r);
+            g.addColorStop(0, 'rgba(255,79,163,.95)');
+            g.addColorStop(0.5, 'rgba(55,224,194,.9)');
+            g.addColorStop(1, 'rgba(159,140,255,.95)');
+            ctx.fillStyle = g;
+            ctx.globalAlpha = 0.9;
+            ctx.fillRect(-p.r*0.35, -p.r*0.35, p.r*0.7, p.r*0.7);
+          } else {
+            // heart shape
+            ctx.globalAlpha = 0.95;
+            const g = ctx.createLinearGradient(-p.r, -p.r, p.r, p.r);
+            g.addColorStop(0, 'rgba(255,79,163,.95)');
+            g.addColorStop(1, 'rgba(255,132,200,.95)');
+            ctx.fillStyle = g;
+
+            ctx.beginPath();
+            const s = p.r/10;
+            // param heart-ish
+            for(let t=0;t<=Math.PI*2+0.01;t+=0.2){
+              const x = 16*Math.pow(Math.sin(t),3);
+              const y = 13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+              ctx.lineTo(x*s, -y*s);
+            }
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          ctx.restore();
+        });
+
+        particles = particles.filter(p=>p.life>0 && p.y < H+50);
+        if(particles.length){
+          requestAnimationFrame(step);
+        } else {
+          confettiRunning = false;
+          ctx.clearRect(0,0,W,H);
+        }
+      };
+
+      requestAnimationFrame(step);
+    };
+
+    // ============
+    // Suspense script: word-by-word reveal
+    // ============
+    const fullLines = [
+      "Okay… tiny question 😳",
+      "Not a scary one.",
+      "Just… important.",
+      "Ready?",
+      "Andrea…",
+      "will you be my Valentine? 💘"
+    ];
+
+    // Split a sentence into tokens (words + emoji stay attached nicely)
+    const tokenize = (s) => {
+      // keep punctuation attached to previous word
+      const parts = s.split(/\s+/).filter(Boolean);
+      return parts;
+    };
+
+    let running = false;
+
+    const revealLineWordByWord = async (text, baseDelay=210) => {
+      const tokens = tokenize(text);
+      let shown = "";
+      for(let i=0;i<tokens.length;i++){
+        shown += (i===0 ? "" : " ") + tokens[i];
+        showLine(shown);
+        sparkle();
+
+        // vary timing for suspense
+        const extra =
+          tokens[i].includes("…") ? 220 :
+          tokens[i].includes("?") ? 260 :
+          tokens[i].includes("Andrea") ? 280 :
+          0;
+
+        await sleep(baseDelay + extra);
+      }
+    };
+
+    const resetUI = () => {
+      running = false;
+      showLine("…");
+      controls.style.display = "flex";
+      answerRow.style.display = "none";
+      startBtn.style.display = "inline-block";
+      startBtn.disabled = false;
+      replayBtn.style.display = "none";
+      corner.textContent = "💖";
+      bubble.classList.remove('wobble');
+      card.classList.remove('wobble');
+    };
+
+    const runScript = async () => {
+      if(running) return;
+      running = true;
+
+      // Start button is the user gesture needed for sound on iPhone
+      try{
+        await ensureAudio();
+      }catch(e){
+        // If audio fails, we still run visuals
+      }
+
+      startBtn.disabled = true;
+      replayBtn.style.display = "none";
+
+      showLine("…");
+      await sleep(650);
+
+      for(let i=0;i<fullLines.length;i++){
+        const line = fullLines[i];
+        const base = (i===3) ? 260 : 210;
+        await revealLineWordByWord(line, base);
+
+        // pause between lines
+        await sleep(i===2 ? 700 : 560);
+      }
+
+      // Show buttons
+      startBtn.style.display = "none";
+      answerRow.style.display = "flex";
+      replayBtn.style.display = "inline-block";
+      replayBtn.style.display = "inline-block";
+      replayBtn.textContent = "Replay 🔁";
+      replayBtn.style.display = "inline-block";
+      controls.style.display = "flex";
+      replayBtn.style.display = "inline-block";
+
+      running = false;
+    };
+
+    // ============
+    // Button fun
+    // ============
+    startBtn.addEventListener('click', runScript);
+
+    replayBtn.addEventListener('click', () => {
+      resetUI();
+      runScript();
+    });
+
+    yesBtn.addEventListener('click', async () => {
+      if(!audioReady){
+        try{ await ensureAudio(); }catch(e){}
+      }
+      happyJingle();
+      launchConfetti(160);
+
+      // adorable end state
+      answerRow.style.display = "none";
+      corner.textContent = "💞";
+
+      lineEl.classList.remove('show');
+      await sleep(120);
+      lineEl.innerHTML = "";
+      lineEl.classList.add('show');
+      lineEl.innerHTML =
+        "YAY!!! 💖\n\n" +
+        "Okay cool, it’s official.\n" +
+        "<span class='sticker'>See you, Valentine ✨</span>";
+
+      showToast("You just made Mayank smile 😌");
+    });
+
+    // "No" button: cute dodge
+    let noDodges = 0;
+    const dodgeNo = () => {
+      noDodges++;
+      gentleNope();
+      bubble.classList.add('wobble');
+      card.classList.add('wobble');
+      setTimeout(()=>{ bubble.classList.remove('wobble'); card.classList.remove('wobble'); }, 560);
+
+      const maxX = Math.max(0, window.innerWidth - 160);
+      const maxY = Math.max(0, window.innerHeight - 220);
+      const x = Math.floor(Math.random() * maxX);
+      const y = Math.floor(Math.random() * maxY);
+
+      // move it absolutely (temporarily)
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+      noBtn.style.zIndex = 9999;
+
+      if(noDodges === 2) showToast("It’s shy 🙈");
+      if(noDodges === 4) showToast("Okay it’s REALLY shy 😂");
+      if(noDodges >= 6){
+        // after enough dodges, let them click it (kinda)
+        noBtn.textContent = "…okay fine 😅";
+        noBtn.style.position = '';
+        noBtn.style.left = '';
+        noBtn.style.top = '';
+        noBtn.style.zIndex = '';
+      }
+    };
+
+    noBtn.addEventListener('mouseenter', dodgeNo);
+    noBtn.addEventListener('touchstart', (e) => {
+      // prevent accidental click on mobile, dodge instead
+      if(noDodges < 6){
+        e.preventDefault();
+        dodgeNo();
+      }
+    }, {passive:false});
+
+    noBtn.addEventListener('click', async () => {
+      if(noDodges < 6){
+        dodgeNo();
+        return;
+      }
+      gentleNope();
+      showToast("No accepted… but I’ll still bring snacks 🍫");
+      showLine("Fair enough 😌\n\nBut I still think you’re my favorite person.");
+      answerRow.style.display = "none";
+      replayBtn.style.display = "inline-block";
+      startBtn.style.display = "none";
+      corner.textContent = "🍫";
+    });
+
+    // ============
+    // initial state
+    // ============
+    resetUI();
+  </script>
+</body>
+</html>
